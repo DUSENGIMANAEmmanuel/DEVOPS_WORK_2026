@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickFix | Service Request Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">Q</span> QuickFix</div>
+    <span class="tagline">Service Request Management</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SIMPLE. FAST. ORGANIZED.</p>
+        <h1>Manage service requests<br><span>in one place.</span></h1>
+        <p class="hero-copy">Report a problem, follow its progress, and keep every request organized.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">🛠️</div>
+    </section>
+
+    <section class="stats" aria-label="Request summary">
+      <article class="stat-card"><span>Total requests</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong></article>
+      <article class="stat-card"><span>In progress</span><strong id="progressCount">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="completedCount">0</strong></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">NEW TICKET</p><h2>Submit a request</h2></div>
+          <span class="heading-icon">＋</span>
+        </div>
+        <form id="requestForm">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Your full name" required maxlength="100">
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required maxlength="150">
+
+          <label for="category">Service category</label>
+          <select id="category" name="category" required>
+            <option value="">Choose a category</option>
+            <option>Computer repair</option>
+            <option>Internet / Network</option>
+            <option>Printer support</option>
+            <option>Software installation</option>
+            <option>Other</option>
+          </select>
+
+          <label for="description">Describe the problem</label>
+          <textarea id="description" name="description" rows="4" placeholder="Explain what happened..." required maxlength="1000"></textarea>
+
+          <button class="primary-btn" type="submit">Submit request <span>→</span></button>
+          <p id="formMessage" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel requests-panel">
+        <div class="section-heading requests-heading">
+          <div><p class="eyebrow">WORKSPACE</p><h2>Recent requests</h2></div>
+          <button id="refreshBtn" class="refresh-btn" type="button" title="Refresh requests">↻</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Request</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="requestsBody">
+              <tr><td colspan="4" class="empty">Loading requests...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Update a request's status or remove a request using the action controls.</p>
+      </section>
+    </section>
+    <footer>QuickFix Service Request Management System Designed by DUSENGIMANA EMMANUEL</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
